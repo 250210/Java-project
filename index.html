@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Modern Particle UI</title>
+    <!-- Link to the external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="stars"></div>
+    <!-- Canvas for Particle / Star Animation -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation Bar -->
+    <nav class="glass-nav scroll-animate" id="main-nav">
+        <!-- Brand Logo -->
+        <div class="logo">ANTIGRAVITY</div>
+        <!-- Center Links -->
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <!-- Right Call to Action -->
+        <button class="nav-btn glow-btn" id="launch-btn">Launch App</button>
+    </nav>
+
+    <!-- Hero / Welcome Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="glitch scroll-animate" data-text="DEFY GRAVITY">DEFY GRAVITY</h1>
+            <p class="subtitle scroll-animate" style="--delay: 0.2s">Experience the next generation of web design. Float seamlessly through an immersive digital space.</p>
+            <div class="hero-actions scroll-animate" style="--delay: 0.4s">
+                <button class="glow-btn hero-btn" id="explore-btn">Start Exploring</button>
+            </div>
+        </div>
+        <!-- Hero Image demonstrating Floating CSS Animation -->
+        <div class="hero-graphic float-animation-1 scroll-animate" style="--delay: 0.6s">
+            <img src="assets/floating_orb.png" alt="Floating Futuristic Orb" id="hero-img">
+        </div>
+    </header>
+
+    <main>
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <!-- Section headers also animate in smoothly on scroll -->
+            <h2 class="section-title scroll-animate">Core Technologies</h2>
+            <div class="cards-container">
+                <!-- Floating Glass Card 1 -->
+                <div class="glass-card float-animation-2 scroll-animate" style="--delay: 0.1s">
+                    <div class="card-icon">🚀</div>
+                    <h3>Zero Latency</h3>
+                    <p>Instantaneous interactions utilizing fast data traversal protocols.</p>
+                </div>
+                <!-- Floating Glass Card 2 -->
+                <div class="glass-card float-animation-3 scroll-animate" style="--delay: 0.3s">
+                    <div class="card-icon">🌌</div>
+                    <h3>Cosmic UI</h3>
+                    <p>Immersive glassmorphism and deep space gradients that captivate users.</p>
+                </div>
+                <!-- Floating Glass Card 3 -->
+                <div class="glass-card float-animation-4 scroll-animate" style="--delay: 0.5s">
+                    <div class="card-icon">⚛️</div>
+                    <h3>Quantum Compute</h3>
+                    <p>Dynamic visual computing aesthetic mapped directly to the browser.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="about-content">
+                <h2 class="section-title scroll-animate">About the Phenomenon</h2>
+                <div class="glass-card flex-card float-animation-1 scroll-animate" style="--delay: 0.2s">
+                    <div class="text-content">
+                        <h3>Discovering Dark Gravity</h3>
+                        <p>Our journey began when we isolated an anti-gravitational field anomaly within the digital spectrum. By mapping its frequency, we achieved true visual levitation.</p>
+                        <p>We are a team of avant-garde developers destroying the boundaries between static screens and immersive multidimensional experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Layout using Grid -->
+        <section class="projects" id="projects">
+            <h2 class="section-title scroll-animate">Project Details</h2>
+            <div class="project-grid">
+                <div class="glass-card project-card float-animation-2 scroll-animate" style="--delay: 0.1s">
+                    <!-- Project Thumbnail mapping modern gradient overlays -->
+                    <div class="project-image" style="background: linear-gradient(135deg, rgba(138,43,226,0.3), rgba(0,0,0,0.8));"></div>
+                    <h3>Orbital UI Engine</h3>
+                    <p>Physics-based graphics that orbit dynamically based on user interaction.</p>
+                </div>
+                <div class="glass-card project-card float-animation-3 scroll-animate" style="--delay: 0.3s">
+                    <div class="project-image" style="background: linear-gradient(135deg, rgba(0,210,255,0.3), rgba(0,0,0,0.8));"></div>
+                    <h3>Neon Void System</h3>
+                    <p>Design optimized for absolute zero environments. High contrast, deep shadows.</p>
+                </div>
+                <div class="glass-card project-card float-animation-4 scroll-animate" style="--delay: 0.5s">
+                    <div class="project-image" style="background: linear-gradient(135deg, rgba(20,20,35,0.8), rgba(0,0,0,0.9));"></div>
+                    <h3>Singularity Portal</h3>
+                    <p>A single-page application built around a massive central focal point.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2 class="section-title scroll-animate">Initiate Contact</h2>
+            <div class="glass-container form-container scroll-animate" style="--delay: 0.2s">
+                <form action="#" method="POST" class="contact-form">
+                    <div class="input-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Identifier (Name)</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Comms Link (Email)</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="message" rows="5" required></textarea>
+                        <label for="message">Transmission (Message)</label>
+                    </div>
+                    <button type="submit" class="glow-btn submit-btn">Transmit Signal</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="glass-card footer-card scroll-animate">
+            <div class="logo" style="font-size: 1.2rem;">ANTIGRAVITY</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>&copy; 2026 Antigravity Systems. All dimensional rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Link to external Javascript file -->
+    <script src="script.js"></script>
+</body>
+</html>

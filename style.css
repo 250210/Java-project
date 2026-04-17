@@ -1,0 +1,479 @@
+/* Google Fonts for Modern Web Aesthetics */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap');
+
+/* Variables ensuring continuous Neon Blue & Purple Gradient Themes */
+:root {
+    --bg-color: #050510;
+    --glass-bg: rgba(20, 20, 35, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --primary-glow: #8a2be2;   /* Neon Purple */
+    --secondary-glow: #00d2ff; /* Neon Blue */
+    --text-main: #ffffff;
+    --text-muted: #a0a0b0;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    scroll-behavior: smooth; /* Smooth transitions everywhere */
+}
+
+/* Typography styles */
+h1, h2, h3, .logo {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* =========================================
+   BACKGROUNDS & PARTICLES (Canvas)
+   ========================================= */
+
+/* Parallax image background shifted securely to Z-Index negative */
+.parallax-bg {
+    position: fixed;
+    top: -10vh;
+    left: -5vw;
+    width: 110vw;
+    height: 120vh;
+    background: url('assets/space_bg.png') no-repeat center center;
+    background-size: cover;
+    z-index: -3; /* Placed deep below */
+    will-change: transform;
+}
+
+/* CSS dark gradient vignette filter */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, transparent 0%, #050510 120%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Javascript Particle Canvas Layer */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;          /* Floats just behind content */
+    pointer-events: none; /* Ignore clicks */
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3%;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 24px;
+    
+    /* Glassmorphism Formula: Translucency + Blur */
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    z-index: 100;
+    transition: all 0.4s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--secondary-glow), var(--primary-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 400;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+/* Animated Neon Sub-line effect upon link hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg, var(--secondary-glow), var(--primary-glow));
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   MODERN NEON GLOW BUTTONS
+   ========================================= */
+.glow-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(5px);
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.glow-btn:hover {
+    border-color: var(--secondary-glow);
+    /* Dual Box-shadow to add 3D depth to blue and purple */
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.4), inset 0 0 15px rgba(138, 43, 226, 0.5);
+    transform: translateY(-5px) scale(1.03);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.glow-btn:hover::before {
+    left: 100%; /* Plays a light sheen sweeping over the button */
+}
+
+
+/* =========================================
+   HERO / WELCOME LAYOUT
+   ========================================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.glitch {
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+}
+
+.hero-btn {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    background: linear-gradient(45deg, rgba(138, 43, 226, 0.15), rgba(0, 210, 255, 0.15));
+}
+
+.hero-graphic {
+    width: 45vw;
+    max-width: 550px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-graphic img {
+    width: 100%;
+    max-width: 400px;
+    filter: drop-shadow(0 0 40px rgba(0, 210, 255, 0.4));
+    will-change: transform;
+}
+
+
+/* =========================================
+   UNIVERSAL GLASS CARDS (For all Grids)
+   ========================================= */
+section {
+    padding: 6rem 10%;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 5rem;
+    background: linear-gradient(90deg, #fff, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glass Card Object Styling Structure */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 3.5rem 2.5rem;
+    text-align: center;
+    /* Maintain fluid transition for colors while keyframes handle translates */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    transform-style: preserve-3d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Modern Glass Card Hover (Glowing borders/Neon Shadows) */
+.glass-card:hover {
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(138, 43, 226, 0.15), inset 0 0 10px rgba(0, 210, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(40, 40, 60, 0.5);
+}
+
+.glass-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--secondary-glow);
+}
+
+.glass-card p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+
+/* --- Grids Configurations --- */
+.cards-container, .project-grid {
+    display: grid;
+    /* Fully responsive column layouts matching parent sizes intelligently */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+}
+
+
+/* Features Icons Extension */
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.4));
+    transition: transform 0.4s ease;
+}
+.glass-card:hover .card-icon {
+    transform: scale(1.2) translateY(-10px);
+}
+
+/* About Layout Flex */
+.flex-card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 3rem;
+    padding: 4rem;
+}
+.flex-card h3 { color: var(--primary-glow); }
+
+/* Project Layout Gradients */
+.project-image {
+    height: 220px;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.project-card:hover .project-image {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: inset 0 0 30px rgba(0, 210, 255, 0.3), 0 10px 20px rgba(0,0,0,0.5);
+}
+
+
+/* =========================================
+   CONTACT FORM & INPUTS 
+   ========================================= */
+.form-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 2.5rem; }
+
+.input-group { position: relative; width: 100%; }
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--secondary-glow);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.input-group label {
+    position: absolute;
+    left: 1.5rem;
+    top: 1.2rem;
+    color: var(--text-muted);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Ignore pointer so it stays linked to input underneath */
+}
+
+/* Floating Form Effects applied securely when element focused */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label {
+    top: -0.6rem;
+    left: 1rem;
+    font-size: 0.85rem;
+    background: #050510;
+    padding: 0 0.5rem;
+    color: var(--secondary-glow);
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer { padding: 0 10% 4rem; position: relative; z-index: 10; }
+
+.footer-card {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+.footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; }
+.footer-links a:hover { color: var(--secondary-glow); transform: translateY(-2px); }
+
+
+/* =========================================
+   THE "ANTIGRAVITY" FLOATING CSS KEYFRAMES
+   ========================================= */
+/* Smooth loop hovering animation offsets */
+@keyframes float {
+    0%   { transform: translateY(0px) rotate(0deg); }
+    50%  { transform: translateY(-25px) rotate(3deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+@keyframes float-delay-1 {
+    0%   { transform: translateY(0px) rotate(0deg); }
+    50%  { transform: translateY(-18px) rotate(-2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Apply Floating UI Classes freely on HTML elements */
+.float-animation-1 { animation: float 7s ease-in-out infinite; }
+.float-animation-2 { animation: float-delay-1 8s ease-in-out infinite; }
+.float-animation-3 { animation: float 9s ease-in-out infinite reverse; }
+.float-animation-4 { animation: float-delay-1 10s ease-in-out infinite; }
+
+
+/* =========================================
+   SCROLL-BASED INTERSECTION OBSERVERS
+   ========================================= */
+.scroll-animate {
+    opacity: 0;
+    filter: blur(15px);
+    transform: translateY(20px);
+    transition: opacity 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                filter 1s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition-delay: var(--delay, 0s);
+    will-change: opacity, filter, transform;
+}
+
+.scroll-animate.visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Media Queries)
+   ========================================= */
+@media (max-width: 1024px) {
+    .glitch { font-size: 4rem; }
+    .hero-graphic { width: 40vw; }
+}
+
+@media (max-width: 768px) {
+    nav { padding: 1rem 6%; }
+    .nav-links { display: none; } /* Simplified cleaner mobile layout */
+    
+    .hero { flex-direction: column; text-align: center; padding-top: 10rem; justify-content: center; }
+    .hero-content { margin-bottom: 5rem; padding-top: 0; }
+    .subtitle { margin-left: auto; margin-right: auto; }
+    .hero-graphic { width: 80vw; margin: 0 auto; }
+    .section-title { font-size: 2.8rem; }
+    .flex-card { flex-direction: column; padding: 2.5rem; text-align: center; }
+    .form-container { padding: 3rem 1.5rem; }
+    .project-grid { grid-template-columns: 1fr; }
+}
